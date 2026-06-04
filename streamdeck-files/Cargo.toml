@@ -1,0 +1,33 @@
+[package]
+name = "streamdeck-files"
+description = "Read and write Elgato Stream Deck profile and plugin archives"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uuid = { version = "1", features = ["serde", "v4"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[example]]
+name = "inspect_profile"
+path = "examples/inspect_profile.rs"
+
+[[example]]
+name = "replace_in_profile"
+path = "examples/replace_in_profile.rs"
+
+[[example]]
+name = "read_profile"
+path = "examples/read_profile.rs"
+
+[[example]]
+name = "patch_website_url"
+path = "examples/patch_website_url.rs"
